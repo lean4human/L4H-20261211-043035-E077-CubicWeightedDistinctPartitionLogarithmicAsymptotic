@@ -24,6 +24,30 @@
           "value": "这一极限刻画互异分拆加权计数的对数主导增长率，其中每个分拆以各部件乘积的立方为权重。"
         }
       },
+      "review": {
+        "boundary_cases": "At index zero the finite interval is empty and the constant coefficient of the unit polynomial is one. The real logarithm and division are total in Lean. The quotient has the usual interpretation for all sufficiently large indices, where the denominator is positive.",
+        "correspondence": {
+          "conclusion": "The logarithm of that coefficient sequence divided by the product of three, the square root of half the index, and the difference between the natural logarithm of twice the index and two tends to one as the index tends to infinity.",
+          "correspondence": "The finite product gives the exact required coefficient because higher-index factors cannot contribute to that degree. Real logarithm, real square root, natural to real coercions and the natural atTop filter express the asymptotic equivalence as its real quotient limit.",
+          "definitions": "The natural number coefficient at index n is taken from the product of polynomial factors indexed by the integers from one through n. Each factor contributes either its constant term or the monomial of degree equal to its index, with coefficient equal to the cube of that index.",
+          "hypotheses": "The original conjecture has no additional hypotheses. The exponent is fixed at three and the sequence is defined for every nonnegative integer, including zero.",
+          "reviewer": "site-review-SfuYjg6yNUGHqCtl3THeQ9OGSKlFdIwNdRFw-tLKYyk",
+          "scope": "The proposition captures the entire independently stated cubic-weight conjecture from OEIS A265840. The fixed positive-exponent family theorem and the corresponding linear-weight conjecture provide related mathematical context, with the cubic specialization directly answering this historical question.",
+          "source_statement": "The saved OEIS entry A265840 gives the product in the Name field at line 131, the offset at line 184, and the conjecture on the second Formula line at line 234, attributed to Kotěšovec on December 27, 2020."
+        },
+        "dependencies": "The registered proposition uses Mathlib polynomial coefficients, natural-number finite intervals and products, real logarithm and square root, and filter convergence. The fixed Trureturing proof is an independent cited solution of the identical coefficient definition and limit.",
+        "domains": "The coefficient function maps natural numbers to natural numbers using polynomials over the natural numbers. Its values and the indices are coerced to real numbers for the logarithm, square root and quotient.",
+        "evidence": {
+          "audit_sha256": "00d360ba5a45eb477da3b32de7a9d2a6295c20c44490b428d26c612350206d1c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "45eb39fe591bb90f60304dd392639d198ee824807afe7e1dc20f6728ca6c7fcf"
+        },
+        "nonvacuity": "For every positive index, its singleton partition contributes a positive cube to the coefficient, and the zero coefficient index gives one. There are arbitrarily large natural indices and the comparison function is positive eventually.",
+        "preparer": "site-publication-cd3534dadded8ad6e5b6258b9ca49e3e3f456b4a",
+        "reviewer": "site-review-SfuYjg6yNUGHqCtl3THeQ9OGSKlFdIwNdRFw-tLKYyk",
+        "source_sha256": "998d7fcb64c07867cc128aeaece1674336a7aa81ebf3b000bd2f944814f0ad83",
+        "target_digest": "0d9aded5d3734e4aa4425d7921e5cdc5b294d1a097d151e1a978233f1695ec88"
+      },
       "source": {
         "authors": [
           "Václav Kotěšovec"
@@ -34,7 +58,7 @@
         "revision": "cd3534dadded8ad6e5b6258b9ca49e3e3f456b4a",
         "sha256": "998d7fcb64c07867cc128aeaece1674336a7aa81ebf3b000bd2f944814f0ad83"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0d9aded5d3734e4aa4425d7921e5cdc5b294d1a097d151e1a978233f1695ec88"
     }
   }
