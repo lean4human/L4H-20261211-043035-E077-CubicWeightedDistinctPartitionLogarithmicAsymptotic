@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "When the requested index is zero the product of the empty interval is the polynomial one, whose constant coefficient is one. This agrees with the first displayed OEIS sequence value.",
+      "clause": "coefficient-definition",
+      "conclusion": "The let-bound natural number sequence computes the same coefficient as the locally finite infinite product in the original Name field, including the correct multiplicities and weights.",
+      "definitions": "The source factor is one plus the cube of the positive integer index times the formal variable to that index. Lean uses the natural polynomial constant constructor, polynomial variable powers and the coefficient at the requested degree.",
+      "dependencies": "The equality of the coefficients relies on the standard locally finite formal product interpretation and natural polynomial multiplication. Omitted factors all have constant term one and nonconstant degrees above the requested coefficient.",
+      "hypotheses": "The source uses positive part indices, natural coefficients and fixed exponent three. The inclusive finite interval from one through n gives precisely the relevant factors without imposing any restriction on the coefficient index.",
+      "nonvacuity": "The definition is meaningful at every index. At a positive index the factor of that index has a monomial with positive coefficient, and the other factors can contribute their constant terms.",
+      "quantifiers": "The original product defines a coefficient for every nonnegative integer. The local Lean function accepts every natural number, including the initial index zero.",
+      "scope_and_credit": "The definition follows Kotěšovec’s OEIS A265840 Name and Offset fields. The entry author is dated December 16, 2015, while the separate conjecture is dated December 27, 2020.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the empty partition contributes the unit weight, exactly as the frozen text states. Total real operations at the initial indices leave the atTop limit unchanged, which depends only on the eventual tail.",
+      "clause": "weights-domains-and-boundaries",
+      "conclusion": "The finite product preserves the infinite product coefficient because all omitted nonconstant terms have degree greater than the requested degree. The Lean real operations and filter express the stated logarithm and index convention.",
+      "definitions": "Selecting a nonconstant term at most once in each factor produces exactly a subset of distinct positive parts. The degree records their sum and the coefficient contribution is the product of their cubes. The real logarithm is natural.",
+      "dependencies": "Polynomial distributivity gives the distinct-part selection interpretation. The locally finite truncation and real-valued atTop filter provide the required coefficient and limit semantics within Mathlib.",
+      "hypotheses": "The natural-number coefficient ring and fixed cubic weights are intrinsic to the sequence. The source imposes no additional conditions such as coprime parts, a prescribed number of parts, or positivity of every index.",
+      "nonvacuity": "Every positive natural index has at least the singleton partition with positive part weight. Consequently the coefficient sequence is positive, and the natural indices have no largest element.",
+      "quantifiers": "The frozen assumptions apply to every natural index and every selected positive part. The limit ranges through all natural indices, with no parity or subsequence restriction.",
+      "scope_and_credit": "The assumptions articulate the original Name, Offset and finite coefficient computation in OEIS A265840, including its initial coefficient, without adding a premise to Kotěšovec’s conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quotient is evaluated with total real logarithm and division at every index in Lean. The denominator is strictly positive for all sufficiently large indices, so any initial exceptional values do not change the real quotient limit.",
+      "clause": "logarithmic-ratio-limit",
+      "conclusion": "The asymptotic equivalence in the Formula field means that the quotient tends to one. The frozen proposition has precisely that direction and limit value, with the factor three in the denominator.",
+      "definitions": "The numerator is the natural logarithm of the real cast of the cubic-weight coefficient. The denominator is three times the real square root of half the index times the difference between the natural logarithm of twice the index and two.",
+      "dependencies": "The registered proposition uses standard Mathlib convergence and analytic operations. The fixed upstream claim has exactly the same body, and its result specializes the fixed positive-exponent family theorem at three with the positivity premise discharged.",
+      "hypotheses": "The OEIS conjecture is unconditional for the fixed cubic-weight sequence. The Lean target has no premise and handles the eventually positive denominator without adding a restriction to the source.",
+      "nonvacuity": "Positive-index coefficients are positive because the singleton partition contributes a positive cube. The normalization is positive eventually and the filter ranges over arbitrarily large natural indices.",
+      "quantifiers": "The source asymptotic is taken as the integer index tends to infinity. Lean explicitly takes the argument to be a natural number and uses Filter.atTop with real neighborhoods of one.",
+      "scope_and_credit": "OEIS A265840 Formula line two explicitly attributes this independently posed conjecture to Václav Kotěšovec on December 27, 2020. The fixed Trureturing result proves the complete historical conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "45eb39fe591bb90f60304dd392639d198ee824807afe7e1dc20f6728ca6c7fcf",
+  "repository": "lean4human/L4H-20261211-043035-E077-CubicWeightedDistinctPartitionLogarithmicAsymptotic",
+  "reviewer_operation": "site-review-SfuYjg6yNUGHqCtl3THeQ9OGSKlFdIwNdRFw-tLKYyk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The source explicitly specifies the cubic-weight product, its initial index, and Kotěšovec’s conjectured logarithmic asymptotic equivalence. The three clauses cover the natural coefficient definition, the distinct-part weights and local finiteness including the empty partition, the real logarithm and full natural index domain, and the complete ratio limit tending to one. The single conjecture on the second Formula line is reproduced in its entirety. The other Formula line is an equivalent generating-series representation attributed to Ilya Gutkovskiy. The remaining entry material gives data, computation, and cross-references. The cited fixed upstream result corresponds to the same coefficient sequence and the same unconditional limit.",
+  "source_digest": "998d7fcb64c07867cc128aeaece1674336a7aa81ebf3b000bd2f944814f0ad83",
+  "target_id": "proposition"
+}
