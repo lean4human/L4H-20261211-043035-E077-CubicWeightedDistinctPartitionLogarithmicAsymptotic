@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every nonnegative integer $n$, define\n\n$$a(n)=[x^n]\\prod_{k\\ge 1}(1+k^3x^k).$$\n\nHere $[x^n]$ extracts the coefficient of $x^n$ from the formal product.",
+      "id": "coefficient-definition",
+      "lean_fragment": "let a : ℕ → ℕ := fun n =>\n    (∏ k ∈ Finset.Icc 1 n,\n      (1 + Polynomial.C (k ^ 3) * Polynomial.X ^ k : Polynomial ℕ)).coeff n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficients are taken over the natural numbers. Each distinct positive part contributes the cube of its size to the weight of its partition, and the weight of a partition is the product of those contributions. For the coefficient of $x^n$, the factors with $k>n$ contribute only their constant terms. The empty product gives $a(0)=1$. The logarithm is natural, and the limit is taken through all nonnegative integers tending to infinity.",
+      "id": "weights-domains-and-boundaries",
+      "lean_fragment": "let a : ℕ → ℕ := fun n =>\n    (∏ k ∈ Finset.Icc 1 n,\n      (1 + Polynomial.C (k ^ 3) * Polynomial.X ^ k : Polynomial ℕ)).coeff n\n  Filter.Tendsto\n    (fun n : ℕ => Real.log (a n : ℝ) /\n      (3 * Real.sqrt ((n : ℝ) / 2) * (Real.log (2 * (n : ℝ)) - 2)))\n    Filter.atTop (nhds (1 : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following asymptotic relation hold?\n\n$$\\lim_{n\\to\\infty}\\frac{\\log a(n)}{3\\sqrt{n/2}\\,(\\log(2n)-2)}=1.$$",
+      "id": "logarithmic-ratio-limit",
+      "lean_fragment": "Filter.Tendsto\n    (fun n : ℕ => Real.log (a n : ℝ) /\n      (3 * Real.sqrt ((n : ℝ) / 2) * (Real.log (2 * (n : ℝ)) - 2)))\n    Filter.atTop (nhds (1 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cd3534dadded8ad6e5b6258b9ca49e3e3f456b4a",
+  "reading": {
+    "en": {
+      "contribution": "We register the original coefficient sequence over the natural numbers and its conjectured real ratio limit along all natural indices. The finite polynomial product computes exactly the same coefficients as the locally finite formal product.",
+      "credit": "Václav Kotěšovec created OEIS entry A265840 in December 2015 and posed this conjecture in its Formula field on December 27, 2020. The cited fixed Trureturing declaration proves the limit by specializing its theorem for positive natural exponents to exponent three.",
+      "motivation": "The conjecture measures the leading logarithmic growth of the weighted count of partitions into distinct parts, with the weight equal to the cube of the product of the parts.",
+      "statement": "For every nonnegative integer $n$, define\n\n$$a(n)=[x^n]\\prod_{k\\ge 1}(1+k^3x^k).$$\n\nHere $[x^n]$ extracts the coefficient of $x^n$ from the formal product. Does the following asymptotic relation hold?\n\n$$\\lim_{n\\to\\infty}\\frac{\\log a(n)}{3\\sqrt{n/2}\\,(\\log(2n)-2)}=1.$$",
+      "title": "Kotěšovec’s logarithmic asymptotic conjecture for distinct partitions weighted by cubes"
+    },
+    "zh": {
+      "contribution": "本次登记保留原文的自然数系数数列和沿全部自然数下标的实数比值极限。形式乘积局部有限，有限多项式乘积准确计算对应次数的系数。",
+      "credit": "Václav Kotěšovec 于 2015 年 12 月建立 OEIS 条目 A265840，并于 2020 年 12 月 27 日在公式栏提出该猜想。所引固定版本的 Trureturing 声明将正自然数指数的一般定理专门用于指数三，证明了整个极限。",
+      "motivation": "猜想刻画互异分拆加权计数的对数主导增长率，每个分拆的权重等于其所有部件乘积的立方。",
+      "statement": "对每个非负整数 $n$，定义\n\n$$a(n)=[x^n]\\prod_{k\\ge 1}(1+k^3x^k).$$\n\n其中 $[x^n]$ 表示取形式乘积中 $x^n$ 的系数。下列渐近关系是否成立？\n\n$$\\lim_{n\\to\\infty}\\frac{\\log a(n)}{3\\sqrt{n/2}\\,(\\log(2n)-2)}=1.$$",
+      "title": "Kotěšovec 关于互异分拆立方加权计数的对数渐近猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-043035-E077-CubicWeightedDistinctPartitionLogarithmicAsymptotic",
+  "review_scope": {
+    "boundary_cases": "At index zero the finite interval is empty and the constant coefficient of the unit polynomial is one. The real logarithm and division are total in Lean. The quotient has the usual interpretation for all sufficiently large indices, where the denominator is positive.",
+    "correspondence": {
+      "conclusion": "The logarithm of that coefficient sequence divided by the product of three, the square root of half the index, and the difference between the natural logarithm of twice the index and two tends to one as the index tends to infinity.",
+      "correspondence": "The finite product gives the exact required coefficient because higher-index factors cannot contribute to that degree. Real logarithm, real square root, natural to real coercions and the natural atTop filter express the asymptotic equivalence as its real quotient limit.",
+      "definitions": "The natural number coefficient at index n is taken from the product of polynomial factors indexed by the integers from one through n. Each factor contributes either its constant term or the monomial of degree equal to its index, with coefficient equal to the cube of that index.",
+      "hypotheses": "The original conjecture has no additional hypotheses. The exponent is fixed at three and the sequence is defined for every nonnegative integer, including zero.",
+      "reviewer": "site-review-SfuYjg6yNUGHqCtl3THeQ9OGSKlFdIwNdRFw-tLKYyk",
+      "scope": "The proposition captures the entire independently stated cubic-weight conjecture from OEIS A265840. The fixed positive-exponent family theorem and the corresponding linear-weight conjecture provide related mathematical context, with the cubic specialization directly answering this historical question.",
+      "source_statement": "The saved OEIS entry A265840 gives the product in the Name field at line 131, the offset at line 184, and the conjecture on the second Formula line at line 234, attributed to Kotěšovec on December 27, 2020."
+    },
+    "dependencies": "The registered proposition uses Mathlib polynomial coefficients, natural-number finite intervals and products, real logarithm and square root, and filter convergence. The fixed Trureturing proof is an independent cited solution of the identical coefficient definition and limit.",
+    "domains": "The coefficient function maps natural numbers to natural numbers using polynomials over the natural numbers. Its values and the indices are coerced to real numbers for the logarithm, square root and quotient.",
+    "nonvacuity": "For every positive index, its singleton partition contributes a positive cube to the coefficient, and the zero coefficient index gives one. There are arbitrarily large natural indices and the comparison function is positive eventually.",
+    "preparer": "site-publication-cd3534dadded8ad6e5b6258b9ca49e3e3f456b4a",
+    "reviewer": "site-review-SfuYjg6yNUGHqCtl3THeQ9OGSKlFdIwNdRFw-tLKYyk",
+    "source_sha256": "998d7fcb64c07867cc128aeaece1674336a7aa81ebf3b000bd2f944814f0ad83",
+    "target_digest": "0d9aded5d3734e4aa4425d7921e5cdc5b294d1a097d151e1a978233f1695ec88"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Václav Kotěšovec"
+    ],
+    "locator": "Entry A265840. The Name field gives the product, the Offset field gives the starting index, and the second line of the Formula field states Kotěšovec’s conjecture dated December 27, 2020.",
+    "path": "README.md",
+    "prior_credit": "Václav Kotěšovec posed the conjecture in OEIS entry A265840 on December 27, 2020. The cited Trureturing formalization proves the full limit for that sequence.",
+    "revision": "cd3534dadded8ad6e5b6258b9ca49e3e3f456b4a",
+    "sha256": "998d7fcb64c07867cc128aeaece1674336a7aa81ebf3b000bd2f944814f0ad83"
+  },
+  "source_digest": "998d7fcb64c07867cc128aeaece1674336a7aa81ebf3b000bd2f944814f0ad83",
+  "sources": {
+    "README.md": {
+      "sha256": "998d7fcb64c07867cc128aeaece1674336a7aa81ebf3b000bd2f944814f0ad83"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators Topology\n\ndef wishpool_target_prop : Prop :=\n  let a : ℕ → ℕ := fun n =>\n    (∏ k ∈ Finset.Icc 1 n,\n      (1 + Polynomial.C (k ^ 3) * Polynomial.X ^ k : Polynomial ℕ)).coeff n\n  Filter.Tendsto\n    (fun n : ℕ => Real.log (a n : ℝ) /\n      (3 * Real.sqrt ((n : ℝ) / 2) * (Real.log (2 * (n : ℝ)) - 2)))\n    Filter.atTop (nhds (1 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "0d9aded5d3734e4aa4425d7921e5cdc5b294d1a097d151e1a978233f1695ec88"
+  },
+  "target_id": "proposition"
+}
